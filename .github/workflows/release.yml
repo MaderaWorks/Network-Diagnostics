@@ -1,0 +1,35 @@
+name: Build release
+
+# Run by hand from the Actions tab. Tests, builds and publishes the version set in NetworkDiagnostics.csproj.
+on: workflow_dispatch
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 8.0.x
+      - name: Test
+        run: dotnet test NetworkDiagnostics.sln -c Release --nologo
+      - name: Build
+        run: >
+          dotnet publish NetworkDiagnostics/NetworkDiagnostics.csproj -c Release -r win-x64 --self-contained true
+          -p:PublishSingleFile=true -p:IncludeNativeLibrariesForSelfExtract=true -p:EnableCompressionInSingleFile=true
+          -o "publish/Network Diagnostics"
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          $version = ([xml](Get-Content NetworkDiagnostics/NetworkDiagnostics.csproj)).SelectSingleNode('//Version').InnerText
+          $zip = "Network-Diagnostics-$version.zip"
+          Copy-Item LICENSE "publish/Network Diagnostics/LICENSE.txt"
+          Get-ChildItem "publish/Network Diagnostics"
+          Compress-Archive "publish/Network Diagnostics" $zip
+          $hash = (Get-FileHash $zip -Algorithm SHA256).Hash.ToLower()
+          $notes = "For 64-bit Windows 10 and 11. Download the zip below, unzip it, and run NetworkDiagnostics.exe. Nothing to install.`n`nStop your game server before testing its ports.`n`nSHA-256 of the zip: $hash"
+          gh release create "v$version" $zip --target $env:GITHUB_SHA --title "Network Diagnostics $version" --notes $notes
