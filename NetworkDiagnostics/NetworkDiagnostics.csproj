@@ -10,7 +10,7 @@
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Assets\app.ico</ApplicationIcon>
     <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
-    <Version>3.5.1</Version>
+    <Version>1.0</Version>
     <Company>MaderaWorks</Company>
     <Copyright>Copyright (c) 2026 MaderaWorks. MIT License.</Copyright>
     <Product>Network Diagnostics</Product>
