@@ -1,0 +1,17 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    UI-free diagnostics logic. Everything here can be unit-tested without
+    WinForms; Windows-specific APIs (firewall COM, IP helper, registry) sit
+    behind small interfaces so the orchestration code can be faked in tests.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>NetworkDiagnostics.Core</RootNamespace>
+    <AssemblyName>NetworkDiagnostics.Core</AssemblyName>
+  </PropertyGroup>
+  <ItemGroup>
+    <InternalsVisibleTo Include="NetworkDiagnostics.Tests" />
+  </ItemGroup>
+</Project>
