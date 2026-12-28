@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <UseWindowsForms>true</UseWindowsForms>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>NetworkDiagnostics</AssemblyName>
+    <RootNamespace>NetworkDiagnostics</RootNamespace>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>Assets\app.ico</ApplicationIcon>
+    <ApplicationHighDpiMode>PerMonitorV2</ApplicationHighDpiMode>
+    <Version>3.5.1</Version>
+    <Company>MaderaWorks</Company>
+    <Copyright>Copyright (c) 2026 MaderaWorks. MIT License.</Copyright>
+    <Product>Network Diagnostics</Product>
+    <Description>Checks whether game-server ports are reachable from the internet and explains why when they are not.</Description>
+  </PropertyGroup>
+  <ItemGroup>
+    <ProjectReference Include="..\NetworkDiagnostics.Core\NetworkDiagnostics.Core.csproj" />
+  </ItemGroup>
+</Project>
