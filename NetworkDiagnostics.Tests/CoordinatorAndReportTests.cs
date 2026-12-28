@@ -131,7 +131,7 @@ public class ReportBuilderTests
 {
     private static DiagnosticState State(bool cgnat = false) => new()
     {
-        AppVersion = "3.5.0",
+        AppVersion = "1.0",
         GeneratedAt = new DateTime(2026, 12, 20, 14, 30, 0),
         Adapter = new AdapterInfo("id", "Ethernet", "Intel I225-V", ConnectionKind.Ethernet, IPAddress.Parse("192.168.1.20"), 24,
             [IPAddress.Parse("192.168.1.1")], [IPAddress.Parse("1.1.1.1")], true, "00-1A-2B-3C-4D-5E", [IPAddress.Parse("2001:db8::5")], 1_000_000_000),
@@ -155,7 +155,7 @@ public class ReportBuilderTests
     public void Report_includes_key_sections_and_results()
     {
         string report = ReportBuilder.Build(State(), hideSensitive: false);
-        Assert.Contains("Network Diagnostics 3.5.0 report - 2026-12-20 14:30", report);
+        Assert.Contains("Network Diagnostics 1.0 report - 2026-12-20 14:30", report);
         Assert.Contains("== Ports ==", report);
         Assert.Contains("Reachable", report);
         Assert.Contains("Not reachable", report);
